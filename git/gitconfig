@@ -37,6 +37,7 @@
 	history = "!f() { echo 'Use `git lg` instead.' && exit 1; }; f"
 
 	partial-clone = clone --filter=blob:none
+	fetch-pr = "!f() { git fetch origin refs/pull/${1:?}/head:refs/remotes/pull/$1; }; f"
 
 	co = checkout
 	unstage = reset HEAD --
