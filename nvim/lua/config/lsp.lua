@@ -289,8 +289,17 @@ function M.lsp_default_capabilities()
   )  --[[@as lsp.ClientCapabilities]]
 
   -- [Additional capabilities customization]
-  -- Large workspace scanning may freeze the UI; see https://github.com/neovim/neovim/issues/23291
-  if vim.fn.has('nvim-0.9') > 0 then
+  -- Without this feature (dynamicRegistration via file watcher) is turned on,
+  -- LSP won't be aware of files changed externally. However, we have been disabling it
+  -- because of a performance concern: excessive workspace file scanning may freeze the UI.
+  -- See https://github.com/neovim/neovim/issues/23291
+  -- As of NVIM 0.13 and on macOS (not on Linux), fsevents-based file watcher got much faster
+  -- so we can opt in this feature at least for macOS.
+  -- See https://github.com/neovim/neovim/pull/41778
+  local enable_file_watching = (
+    vim.fn.has('mac') > 0 and vim.fn.has('nvim-0.13') > 0
+  )
+  if not enable_file_watching then
     capabilities.workspace.didChangeWatchedFiles.dynamicRegistration = false
   end
   return capabilities
