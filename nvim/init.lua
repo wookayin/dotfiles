@@ -61,10 +61,10 @@ vim.cmd [[
 require 'config.options'
 
 -- Check neovim version
-if vim.fn.has('nvim-0.11') == 0 then
+if vim.fn.has('nvim-0.12') == 0 then
   vim.cmd [[
     echohl WarningMsg
-    echom 'This version of neovim is unsupported. Please upgrade to Neovim 0.11+ or higher.'
+    echom 'This version of neovim is unsupported. Please upgrade to Neovim 0.12+ or higher.'
     echohl None
   ]]
   vim.cmd [[
@@ -77,13 +77,13 @@ if vim.fn.has('nvim-0.11') == 0 then
   return
 
 -- NOTE: Also update ~/.dotfiles/etc/install-neovim.sh
-elseif vim.fn.has('nvim-0.12') == 0 then
+elseif vim.fn.has('nvim-0.13') == 0 then
   ---@type string  e.g. "NVIM v0.11.0"
   local nvim_version = vim.split(vim.api.nvim_exec2('version', { output = true }).output, '\n', { trimempty = true })[1]
   local show_warning = function()
     local like_false = function(x) return x == nil or x == "0" or x == "" end
     if not like_false(vim.env.DOTFILES_SUPPRESS_NEOVIM_VERSION_WARNING) then return end
-    local msg = 'Please upgrade to a recent version of neovim (0.12+).\n'
+    local msg = 'Please upgrade to a recent version of neovim (0.13+).\n'
     msg = msg .. 'Support for outdated neovim will be dropped soon.\n'
     -- msg = msg .. 'Some features for nvim <= 0.10 might have been disabled.\n'
     msg = msg .. '\n' .. string.format('Try: `$ %s install neovim`', vim.fn.has('mac') > 0 and 'brew' or 'dotfiles')
@@ -95,6 +95,7 @@ elseif vim.fn.has('nvim-0.12') == 0 then
     vim.g.DOTFILES_DEPRECATION_CACHE = { version = nvim_version, timestamp = os.time() }
   end
   vim.defer_fn(function()
+    ---@type { version: string, timestamp: integer } | table
     local cache = vim.g.DOTFILES_DEPRECATION_CACHE or {}
     if cache.version ~= nvim_version or os.time() - cache.timestamp > 3600 then
       show_warning()  -- show warning only once per hour.
