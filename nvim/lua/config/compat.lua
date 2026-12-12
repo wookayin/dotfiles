@@ -46,3 +46,10 @@ end
 -- until nvim 0.13
 vim.npcall = vim.npcall or vim.F.npcall
 vim.nonnil = vim.nonnil or vim.F.if_nil
+
+-- vim.F.{npcall,if_nil} shows hard deprecation warning on nvim 0.14+.
+-- Temporary, until all the plugins fully move out of the deprecated vim.F.* APIs
+if has('nvim-0.14') then
+  vim.F.npcall = vim.npcall
+  vim.F.if_nil = vim.nonnil
+end
